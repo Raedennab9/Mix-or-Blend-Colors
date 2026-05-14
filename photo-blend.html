@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Blend — Mix &amp; Blend</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="palette.css" />
+  <link rel="stylesheet" href="photo-blend.css" />
+</head>
+<body>
+  <header class="masthead">
+    <h1>Photo <span class="amp">×</span> Blend</h1>
+    <p class="tagline">Pure-CSS &amp; SVG art layered with <code>mix-blend-mode</code>.</p>
+    <nav class="topnav">
+      <a href="index.html">playground</a>
+      <a href="palette.html">palette</a>
+      <a href="photo-blend.html" aria-current="page">photo blend</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="duotone-title">
+      <h2 id="duotone-title">duotone</h2>
+
+      <div class="controls">
+        <label>
+          <span>Highlight</span>
+          <input type="color" id="duoHi" value="#ff7b00" />
+        </label>
+        <label>
+          <span>Shadow</span>
+          <input type="color" id="duoLo" value="#240046" />
+        </label>
+      </div>
+
+      <div class="duo-grid">
+        <figure class="duo">
+          <div class="image image-1" aria-label="abstract mountain illustration"></div>
+          <div class="duo-tint duo-hi"></div>
+          <div class="duo-tint duo-lo"></div>
+          <figcaption>screen + multiply</figcaption>
+        </figure>
+        <figure class="duo">
+          <div class="image image-2" aria-label="abstract waves illustration"></div>
+          <div class="duo-tint duo-hi"></div>
+          <div class="duo-tint duo-lo"></div>
+          <figcaption>screen + multiply</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="text-title">
+      <h2 id="text-title">text over color</h2>
+
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <h3 class="hero-text">BLEND</h3>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="grid-title">
+      <h2 id="grid-title">mode comparison</h2>
+      <div class="compare">
+        <figure><div class="cell" style="mix-blend-mode: normal"></div><figcaption>normal</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: multiply"></div><figcaption>multiply</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: screen"></div><figcaption>screen</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: overlay"></div><figcaption>overlay</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: difference"></div><figcaption>difference</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: exclusion"></div><figcaption>exclusion</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: hard-light"></div><figcaption>hard-light</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: soft-light"></div><figcaption>soft-light</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: color-burn"></div><figcaption>color-burn</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: color-dodge"></div><figcaption>color-dodge</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: hue"></div><figcaption>hue</figcaption></figure>
+        <figure><div class="cell" style="mix-blend-mode: luminosity"></div><figcaption>luminosity</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>#CodePenChallenge · <code>cpc-color-mix-blend</code></p>
+  </footer>
+
+  <script src="photo-blend.js"></script>
+</body>
+</html>

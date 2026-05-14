@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palette Generator — Mix &amp; Blend</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="palette.css" />
+</head>
+<body>
+  <header class="masthead">
+    <h1>Palette <span class="amp">from</span> Mix</h1>
+    <p class="tagline">Tints, shades, and tones generated with <code>color-mix()</code>.</p>
+    <nav class="topnav">
+      <a href="index.html">playground</a>
+      <a href="palette.html" aria-current="page">palette</a>
+      <a href="photo-blend.html">photo blend</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="seed-title">
+      <h2 id="seed-title">seed color</h2>
+
+      <div class="controls">
+        <label>
+          <span>Base</span>
+          <input type="color" id="seed" value="#7b2cbf" />
+        </label>
+        <label>
+          <span>Steps <output id="stepsOut">9</output></span>
+          <input type="range" id="steps" min="5" max="13" step="2" value="9" />
+        </label>
+        <label>
+          <span>Color space</span>
+          <select id="space">
+            <option>srgb</option>
+            <option selected>oklch</option>
+            <option>oklab</option>
+            <option>hsl</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="ramps-title">
+      <h2 id="ramps-title">ramps</h2>
+
+      <div class="ramp-group">
+        <h3>Tints (mix with white)</h3>
+        <div class="ramp" id="tints"></div>
+      </div>
+
+      <div class="ramp-group">
+        <h3>Shades (mix with black)</h3>
+        <div class="ramp" id="shades"></div>
+      </div>
+
+      <div class="ramp-group">
+        <h3>Tones (mix with grey)</h3>
+        <div class="ramp" id="tones"></div>
+      </div>
+
+      <div class="ramp-group">
+        <h3>Complementary blend</h3>
+        <div class="ramp" id="comp"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="harmony-title">
+      <h2 id="harmony-title">harmony swatches</h2>
+      <div class="harmony" id="harmony"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>#CodePenChallenge · <code>cpc-color-mix-blend</code></p>
+  </footer>
+
+  <script src="palette.js"></script>
+</body>
+</html>

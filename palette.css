@@ -1,0 +1,118 @@
+.topnav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.topnav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: color 150ms ease, background 150ms ease;
+}
+.topnav a:hover { color: var(--ink); }
+.topnav a[aria-current="page"] {
+  color: #1a0e22;
+  background: linear-gradient(95deg in oklch, var(--color1), var(--color2));
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.ramp-group { margin-bottom: 1.5rem; }
+.ramp-group:last-child { margin-bottom: 0; }
+.ramp-group h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.ramp {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.ramp .step {
+  aspect-ratio: 1 / 1.5;
+  display: grid;
+  place-items: end center;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  cursor: pointer;
+  transition: transform 200ms ease;
+  user-select: none;
+}
+.ramp .step:hover { transform: translateY(-4px); }
+.ramp .step span {
+  background: rgba(255, 255, 255, 0.78);
+  color: #1a0e22;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.ramp .step.dark span {
+  background: rgba(0, 0, 0, 0.55);
+  color: #f4f1ff;
+}
+
+.harmony {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+.harmony .card {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.harmony .card .chip {
+  aspect-ratio: 1 / 1;
+}
+.harmony .card .label {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+.harmony .card .label b {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.harmony .card .label code {
+  font-size: 0.75rem;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+}
+
+.toast {
+  position: fixed;
+  inset: auto 0 1.5rem 0;
+  margin-inline: auto;
+  inline-size: max-content;
+  max-inline-size: 90vw;
+  background: color-mix(in oklch, var(--bg) 60%, white 10%);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+  z-index: 10;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
