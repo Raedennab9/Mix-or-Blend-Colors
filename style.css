@@ -1,0 +1,277 @@
+:root {
+  --color1: #ffd60a;
+  --color2: #ef233c;
+  --ratio: 50%;
+  --space: oklch;
+
+  --bg: #0e0b1a;
+  --ink: #f4f1ff;
+  --muted: #a39fc4;
+  --line: color-mix(in oklch, var(--ink) 14%, transparent);
+  --card: color-mix(in oklch, var(--bg) 70%, white 6%);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, color-mix(in oklch, var(--color1) 40%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, color-mix(in oklch, var(--color2) 35%, transparent), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: color-mix(in oklch, var(--ink) 10%, transparent);
+  padding: 0.15em 0.45em;
+  border-radius: 6px;
+  font-size: 0.92em;
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  text-align: center;
+  padding: 4rem 1.5rem 2rem;
+}
+.masthead h1 {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(95deg in oklch, var(--color1), var(--color2));
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+.masthead .amp {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+}
+.masthead .tagline {
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ---------- panels ---------- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.75rem;
+  backdrop-filter: blur(8px);
+}
+.panel h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- mixer ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.controls input[type="color"] {
+  inline-size: 100%;
+  block-size: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+}
+.controls input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--color2);
+}
+.controls select {
+  block-size: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--bg) 60%, white 4%);
+  color: var(--ink);
+  padding: 0 0.75rem;
+  font: inherit;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.swatch {
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: end start;
+  padding: 0.85rem;
+  transition: background 250ms ease;
+}
+.swatch span {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.swatch.a      { background: var(--color1); }
+.swatch.b      { background: var(--color2); }
+.swatch.result { background: color-mix(in var(--space), var(--color1) calc(100% - var(--ratio)), var(--color2)); }
+
+.recipe {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- blender ---------- */
+.stage {
+  position: relative;
+  block-size: clamp(280px, 50vw, 420px);
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg,
+      color-mix(in oklch, var(--bg) 80%, white 6%) 0 16px,
+      color-mix(in oklch, var(--bg) 80%, white 2%) 16px 32px);
+  margin-bottom: 1.25rem;
+  isolation: isolate;
+}
+.orb {
+  position: absolute;
+  inline-size: 55%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  filter: blur(0.5px);
+  mix-blend-mode: screen;
+  animation: drift 14s ease-in-out infinite;
+}
+.orb-1 { background: #ff006e; inset: 8% auto auto 6%; }
+.orb-2 { background: #3a86ff; inset: auto 8% 6% auto; animation-delay: -4s; }
+.orb-3 { background: #ffbe0b; inset: 18% 30% auto auto; animation-delay: -8s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(8%, -6%) scale(1.05); }
+  66%      { transform: translate(-6%, 7%) scale(0.95); }
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mode {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.mode:hover { background: color-mix(in oklch, var(--ink) 8%, transparent); }
+.mode.is-active {
+  background: linear-gradient(95deg in oklch, var(--color1), var(--color2));
+  color: #1a0e22;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* ---------- gradients ---------- */
+.grad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.grad {
+  margin: 0;
+  border-radius: 16px;
+  block-size: 200px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.grad figcaption {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem auto;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.g1 {
+  background: conic-gradient(from 220deg in oklch,
+    #ff006e, #ffbe0b, #8338ec, #3a86ff, #06d6a0, #ff006e);
+}
+.g2 {
+  background:
+    radial-gradient(120% 80% at 30% 110%, #ffbe0b, transparent 60%),
+    radial-gradient(120% 80% at 80% 0%, #ff006e, transparent 55%),
+    linear-gradient(180deg in oklch, #3a0ca3, #240046);
+}
+.g3 {
+  background: linear-gradient(120deg in oklab, #06d6a0, #118ab2 40%, #073b4c);
+}
+.g4 {
+  background:
+    radial-gradient(60% 80% at 20% 30%, #ff006e, transparent 65%),
+    radial-gradient(70% 70% at 80% 30%, #ffbe0b, transparent 60%),
+    radial-gradient(70% 70% at 50% 90%, #3a86ff, transparent 60%),
+    #1a0e22;
+  filter: saturate(1.1);
+}
+
+/* ---------- footer ---------- */
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none; }
+}

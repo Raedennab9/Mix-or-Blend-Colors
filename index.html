@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mix or Blend Colors — CodePen Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <h1>Mix <span class="amp">&amp;</span> Blend</h1>
+    <p class="tagline">A playground for <code>color-mix()</code>, blend modes, and gradients.</p>
+  </header>
+
+  <main>
+    <!-- color-mix() demo -->
+    <section class="panel mixer" aria-labelledby="mixer-title">
+      <h2 id="mixer-title">color-mix()</h2>
+
+      <div class="controls">
+        <label>
+          <span>Color A</span>
+          <input type="color" id="colorA" value="#ffd60a" />
+        </label>
+        <label>
+          <span>Color B</span>
+          <input type="color" id="colorB" value="#ef233c" />
+        </label>
+        <label class="slider">
+          <span>Blend <output id="ratioOut">50</output>%</span>
+          <input type="range" id="ratio" min="0" max="100" value="50" />
+        </label>
+        <label>
+          <span>Color space</span>
+          <select id="space">
+            <option>srgb</option>
+            <option selected>oklch</option>
+            <option>oklab</option>
+            <option>hsl</option>
+            <option>lch</option>
+            <option>lab</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch a"><span>A</span></div>
+        <div class="swatch result"><span id="resultLabel">mix</span></div>
+        <div class="swatch b"><span>B</span></div>
+      </div>
+
+      <p class="recipe"><code id="recipe">color-mix(in oklch, #ffd60a 50%, #ef233c)</code></p>
+    </section>
+
+    <!-- blend modes demo -->
+    <section class="panel blender" aria-labelledby="blender-title">
+      <h2 id="blender-title">mix-blend-mode</h2>
+
+      <div class="stage" id="stage">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+
+      <div class="modes" role="tablist">
+        <button class="mode" data-mode="normal">normal</button>
+        <button class="mode is-active" data-mode="screen">screen</button>
+        <button class="mode" data-mode="multiply">multiply</button>
+        <button class="mode" data-mode="overlay">overlay</button>
+        <button class="mode" data-mode="difference">difference</button>
+        <button class="mode" data-mode="exclusion">exclusion</button>
+        <button class="mode" data-mode="hard-light">hard-light</button>
+        <button class="mode" data-mode="color-dodge">color-dodge</button>
+      </div>
+    </section>
+
+    <!-- gradient demo -->
+    <section class="panel gradient" aria-labelledby="gradient-title">
+      <h2 id="gradient-title">gradients</h2>
+      <div class="grad-grid">
+        <figure class="grad g1"><figcaption>conic + oklch</figcaption></figure>
+        <figure class="grad g2"><figcaption>radial sunset</figcaption></figure>
+        <figure class="grad g3"><figcaption>linear in lab</figcaption></figure>
+        <figure class="grad g4"><figcaption>mesh-ish</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>#CodePenChallenge · <code>cpc-color-mix-blend</code></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
