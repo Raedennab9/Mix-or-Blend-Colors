@@ -1,0 +1,13 @@
+Pen Description:
+An interactive playground for CSS color mixing and blending. Explore color-mix() across multiple color spaces (oklch, oklab, srgb, hsl, lab), experiment with mix-blend-modes on animated orbs, and browse a curated gallery of gradients. Two companion pages showcase a seed-color palette generator with tints/shades/tones and harmony swatches, plus a duotone effect tool with a 12-mode comparison grid for blend modes in action.
+
+Tags:
+cpc-color-mix-blend
+codepenchallenge
+color-mix
+mix-blend-mode
+css
+gradients
+interactive
+oklch
+color-theory
